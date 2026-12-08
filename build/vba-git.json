@@ -3,7 +3,7 @@
         "name": "VBA-ErrorHandling",
         "target": "xlam",
         "authors": "RadiusCore Ltd",
-        "version": "1.2.4",
+        "version": "1.3.0",
         "description": "Logging and error handling for VBA projects."
     },
     "components": {
@@ -22,7 +22,7 @@
 	"dependencies": {
 		"VBA-Scripting": {
 			"git": "https://github.com/VBA-Tools-v2/vba-scripting/",
-			"tag": "v0.2.3",
+			"tag": "v0.2.5",
 			"src": ["FileSystemObject.cls", "TextStream.cls"]
 		}
 	},
