@@ -179,7 +179,7 @@ Private Sub log_UpdateLogFiles()
     
     If This.LogFile Is Nothing Then
         ' Add `new instance` line breaks to existing log file.
-        Set This.LogFile = log_FSO.OpenTextFile(FileName:=This.LogFilePath, Mode:=ForAppending, Create:=True, Format:=TristateFalse)
+        Set This.LogFile = log_FSO.OpenTextFile(FileName:=This.LogFilePath, Mode:=ForAppending, Create:=True, Format:=TristateUtf8)
         This.LogFile.WriteBlankLines 1
         This.LogFile.WriteLine "----------" & This.LogTitle & "----------"
     Else
@@ -202,7 +202,7 @@ Private Sub log_UpdateLogFiles()
                 On Error GoTo 0
             End If
             ' Open log file. New if successfully rotated, otherwise continue appending to the existing file.
-            Set This.LogFile = log_FSO.OpenTextFile(FileName:=This.LogFilePath, Mode:=ForAppending, Create:=True, Format:=TristateFalse)
+            Set This.LogFile = log_FSO.OpenTextFile(FileName:=This.LogFilePath, Mode:=ForAppending, Create:=True, Format:=TristateUtf8)
         End With
     End If
 End Sub
@@ -220,7 +220,7 @@ Private Sub log_OpenConsole()
     If This.ConsoleHandle = 0 Then
         Shell "PowerShell.exe -WindowStyle Normal -NoExit -Command " & _
             "$Host.UI.RawUI.WindowTitle = '" & This.LogTitle & "'; " & _
-            "get-content '" & This.LogFilePath & "' -Wait"                      ' Open PowerShell window for console logging.
+            "get-content '" & This.LogFilePath & "' -Encoding UTF8 -Wait"       ' Open PowerShell window for console logging.
         Application.Wait VBA.Now + VBA.TimeValue("0:00:02")                     ' Wait to open.
         This.ConsoleHandle = FindWindow("ConsoleWindowClass", This.LogTitle)    ' Get handle for window just opened using title to find it.
     End If
